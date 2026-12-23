@@ -1,0 +1,105 @@
+{
+  "model_name": "Random Forest",
+  "version": "1.0",
+  "trained_at": "2026-12-12T17:17:48+00:00",
+  "dataset": "CICIDS2017 (MachineLearningCSV)",
+  "dataset_rows_total": 2830743,
+  "rows_used": 600000,
+  "label_counts": {
+    "BENIGN": 481395,
+    "DoS Hulk": 49307,
+    "PortScan": 33659,
+    "DDoS": 27208,
+    "DoS GoldenEye": 2200,
+    "FTP-Patator": 1708,
+    "DoS slowloris": 1250,
+    "SSH-Patator": 1245,
+    "DoS Slowhttptest": 1141,
+    "Bot": 412,
+    "Web Attack \ufffd Brute Force": 327,
+    "Web Attack \ufffd XSS": 133,
+    "Web Attack \ufffd Sql Injection": 8,
+    "Infiltration": 5,
+    "Heartbleed": 2
+  },
+  "features": [
+    "duration",
+    "protocol_num",
+    "src_port",
+    "dst_port",
+    "packet_count",
+    "byte_count",
+    "avg_packet_size",
+    "packets_per_second",
+    "bytes_per_second",
+    "syn_count",
+    "ack_count",
+    "fin_count",
+    "rst_count",
+    "unique_dst_ports",
+    "payload_ratio"
+  ],
+  "feature_mapping": "CICIDS2017 columns mapped to the 15 live flow features in features.py (see train_model.py).",
+  "metrics": {
+    "accuracy": 0.996,
+    "precision": 0.9878,
+    "recall": 0.9921,
+    "f1_score": 0.99,
+    "confusion_matrix": [
+      [
+        119987,
+        362
+      ],
+      [
+        235,
+        29416
+      ]
+    ],
+    "test_samples": 150000
+  },
+  "classification_report": {
+    "BENIGN": {
+      "precision": 0.9980452828933141,
+      "recall": 0.9969920813633683,
+      "f1-score": 0.9975184041301737,
+      "support": 120349.0
+    },
+    "ATTACK": {
+      "precision": 0.9878433743031768,
+      "recall": 0.9920744662911875,
+      "f1-score": 0.9899543993673122,
+      "support": 29651.0
+    },
+    "accuracy": 0.99602,
+    "macro avg": {
+      "precision": 0.9929443285982454,
+      "recall": 0.9945332738272779,
+      "f1-score": 0.9937364017487429,
+      "support": 150000.0
+    },
+    "weighted avg": {
+      "precision": 0.9960286376159395,
+      "recall": 0.99602,
+      "f1-score": 0.9960232020953496,
+      "support": 150000.0
+    }
+  },
+  "feature_importances": {
+    "avg_packet_size": 0.2181,
+    "dst_port": 0.2178,
+    "byte_count": 0.1682,
+    "payload_ratio": 0.0983,
+    "packets_per_second": 0.0777,
+    "duration": 0.0758,
+    "packet_count": 0.0599,
+    "bytes_per_second": 0.0523,
+    "ack_count": 0.0209,
+    "fin_count": 0.0055,
+    "syn_count": 0.0054,
+    "rst_count": 0.0,
+    "protocol_num": 0.0,
+    "src_port": 0.0,
+    "unique_dst_ports": 0.0
+  },
+  "note": "Metrics measured on a held-out stratified test split of CICIDS2017. The model uses the same 15 features as live prediction, so it also runs in the dashboard."
+}
